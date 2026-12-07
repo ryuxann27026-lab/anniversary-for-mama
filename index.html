@@ -4,44 +4,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Our Anniversary 💗</title>
+<title>Our 1 Month Anniversary ❤️</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;padding:22px 15px;min-height:100vh;
- background:linear-gradient(145deg,#ffe0ed,#fff5fa,#ffeaf3);
- color:#79435e;font-family:Arial,sans-serif;text-align:center;
-}
-main{
- max-width:440px;margin:22px auto;background:#fff;
- border-radius:28px;padding:25px 20px;
- box-shadow:0 10px 35px #d98aaa44;
-}
-h2{color:#d65d91;font-size:23px;line-height:1.5}
-p{line-height:1.8}
-.heart{font-size:42px}
-.stage{display:none}
-.stage.active{display:block}
-input:not([type=checkbox]),textarea{
- width:100%;padding:14px;margin:10px 0;
- border:1px solid #f2bfd5;border-radius:15px;font-size:16px;
-}
-input[type=file]{font-size:14px}
-button{
- width:100%;padding:14px;margin:9px 0;border:0;
- border-radius:16px;background:#ed78aa;color:white;
- font-size:16px;font-weight:bold;
-}
+body{margin:0;padding:18px 12px;background:linear-gradient(145deg,#ffe1ed,#fff8fb,#ffeaf3);color:#78445e;font-family:Arial,sans-serif;text-align:center}
+main{max-width:460px;margin:18px auto;background:white;border:2px solid #ffe0eb;border-radius:30px;padding:23px 17px;box-shadow:0 12px 35px #d98aaa35}
+h2{color:#c95788;line-height:1.6}
+p{line-height:1.9;white-space:pre-line}
+.stage,.letterPage{display:none}
+.stage.active,.letterPage.active{display:block}
+input:not([type=checkbox]),textarea{width:100%;padding:14px;margin:10px 0;border:1px solid #f2bfd5;border-radius:15px;font-size:16px}
+button{width:100%;padding:14px;margin:9px 0;border:0;border-radius:17px;background:linear-gradient(110deg,#f59abd,#e86f9f);color:white;font-size:16px;font-weight:bold}
 button:disabled{opacity:.5}
-.consent{display:flex;align-items:center;gap:9px;text-align:left;
- font-size:13px;margin:12px 0}
+.consent{display:flex;align-items:center;gap:9px;text-align:left;font-size:13px;margin:12px 0;padding:10px;background:#fff5f9;border-radius:12px}
 .notice{font-size:13px;color:#a35d7c}
 .status{min-height:25px;color:#c04d83;font-size:14px}
+.letter-shell{position:relative;background:linear-gradient(160deg,#fff7fb,#fff0f6);border:1px dashed #f2a9c7;border-radius:24px;padding:13px 12px;overflow:hidden}
+.sticker-row{display:flex;justify-content:space-around;gap:5px;flex-wrap:wrap;margin:8px 0 12px}
+.sticker{display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid #ffd4e4;border-radius:18px;padding:7px 10px;box-shadow:0 4px 10px #e99bb322;font-size:25px;animation:bob 2.8s ease-in-out infinite}
+.sticker:nth-child(2n){animation-delay:.5s}
+.sticker:nth-child(3n){animation-delay:1s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+.letter{background:#fff;border:1px solid #ffe0eb;border-radius:19px;padding:17px 15px;text-align:left;min-height:280px}
+.letter p{font-size:15px;margin:0;line-height:2}
+.pageNumber{font-size:13px;color:#cf6b96;margin:10px 0}
+.decor{position:absolute;pointer-events:none;font-size:19px}
+.a{top:8px;left:8px}.b{top:8px;right:8px}.c{bottom:8px;left:10px}.d{bottom:8px;right:10px}
+#letterFinish{display:none}
 </style>
 </head>
 <body>
 <main>
-<div class="heart">💗 🧸 💗</div>
+<div style="font-size:34px">💗 🧸 💗</div>
 
 <section class="stage active" id="s1">
 <h2>မောင်တို့ရဲ့ Anniversary Date လေးကို Password အဖြစ်ထည့်ပါ ❤️</h2>
@@ -54,10 +48,7 @@ button:disabled{opacity:.5}
 <h2>မမရဲ့ Selfie လေး 📸</h2>
 <p>ဓာတ်ပုံကို မောင်ဆီ Telegram ကနေ ပို့ပေးမယ်နော်။</p>
 <input id="photo" type="file" accept="image/*">
-<label class="consent">
-<input id="photoConsent" type="checkbox">
-ဓာတ်ပုံကို မောင်ဆီပို့ဖို့ သဘောတူပါတယ်။
-</label>
+<label class="consent"><input id="photoConsent" type="checkbox"> ဓာတ်ပုံကို မောင်ဆီပို့ဖို့ သဘောတူပါတယ်။</label>
 <button id="photoBtn" onclick="sendPhoto()">ဓာတ်ပုံပို့မယ် 💗</button>
 <p class="status" id="photoStatus"></p>
 </section>
@@ -68,24 +59,74 @@ button:disabled{opacity:.5}
 <p class="notice">အသံဖိုင်ကို မောင်ဆီ Telegram ကနေ ပို့ပေးမယ်နော်။</p>
 <button id="recordBtn" onclick="recordVoice()">🎙️ အသံစသွင်းမယ်</button>
 <button id="stopBtn" onclick="stopVoice()" disabled>အသံရပ်မယ်</button>
-<label class="consent">
-<input id="voiceConsent" type="checkbox">
-အသံဖိုင်ကို မောင်ဆီပို့ဖို့ သဘောတူပါတယ်။
-</label>
+<label class="consent"><input id="voiceConsent" type="checkbox"> အသံဖိုင်ကို မောင်ဆီပို့ဖို့ သဘောတူပါတယ်။</label>
 <button id="sendVoiceBtn" onclick="sendVoice()" disabled>အသံပို့မယ် 💕</button>
 <p class="status" id="voiceStatus"></p>
 </section>
 
 <section class="stage" id="s4">
-<h2>Happy Anniversary မမ ❤️</h2>
-<p>
-မမရေ… ဒီနေ့လေးက မောင်တို့နှစ်ယောက်အတွက်
-အမှတ်တရလေးတစ်ခုပါ။ မမနဲ့အတူ ဖြတ်သန်းရတဲ့
-အချိန်တိုင်းကို မောင်တန်ဖိုးထားပါတယ်။
-နောင်လာမယ့်နေ့ရက်တိုင်းမှာလည်း မမကို
-ပျော်ရွှင်စေချင်တယ်။ ချစ်တယ် မမရေ။ 💗
-</p>
-<button onclick="next(5)">နောက်တစ်ခု 💌</button>
+<h2>Happy 1 Month Anniversary ပါ မမရေ… ❤️</h2>
+<div class="letter-shell">
+<span class="decor a">🎀</span><span class="decor b">💗</span>
+<span class="decor c">✨</span><span class="decor d">🌷</span>
+<div class="sticker-row">
+<span class="sticker">🧸</span><span class="sticker">🎀</span>
+<span class="sticker">🐰</span><span class="sticker">💌</span><span class="sticker">🐻</span>
+</div>
+
+<div id="letterPages">
+<div class="letterPage active"><div class="letter">
+<p>မမရေ…
+
+ဒီနေ့လေးက မောင်တို့နှစ်ယောက်အတွက် အမှတ်တရဖြစ်စရာ နေ့လေးတစ်နေ့ပါ။ တစ်လဆိုတဲ့အချိန်က အရမ်းကြီးမကြာသေးပေမဲ့ မောင့်အတွက်တော့ မမနဲ့ပတ်သက်တဲ့ အမှတ်တရလေးတွေ အများကြီးရှိနေပါပြီ။
+
+မမကို စပြီးသဘောကျမိတဲ့အချိန်ကစပြီး မမရဲ့အကြောင်းလေးတွေကို မောင် ပိုပိုပြီးသိချင်လာခဲ့တယ်။ မမရဲ့အပြုံးလေးတွေ၊ အသံလေးတွေ၊ စကားပြောတဲ့ပုံစံလေးတွေက မောင့်စိတ်ထဲမှာ အမြဲမှတ်မိနေစေတဲ့အရာတွေပါ။</p>
+</div></div>
+
+<div class="letterPage"><div class="letter">
+<p>တစ်ခါတလေ မမနဲ့စကားပြောနေရင်း အချိန်တွေ ဘယ်လောက်ကုန်သွားမှန်းတောင် မသိလိုက်ဘူး။ မမဆီက Message လေးတစ်စောင်ရတာနဲ့တင် မောင့်နေ့လေးက ပိုပြီးပျော်စရာကောင်းသွားတတ်တယ်။ မမရဲ့ Voice လေးကြားရတဲ့အခါလည်း အဲဒီအသံလေးကို ထပ်ခါထပ်ခါ နားထောင်ချင်မိတယ်။
+
+မမရဲ့ ချစ်စရာကောင်းတဲ့ ပုံစံလေးတွေ၊ အရပ်ပုပုပု သေးသေးလေးနဲ့ နေတတ်တဲ့ပုံစံလေးတွေကိုလည်း မောင် သဘောကျတယ်။ မမက မသိလိုက်ပေမဲ့ မမရဲ့ အပြုအမူလေးတချို့က မောင့်အတွက် အရမ်းချစ်စရာကောင်းနေတတ်တယ်။</p>
+</div></div>
+
+<div class="letterPage"><div class="letter">
+<p>တစ်ခါတလေ မမနဲ့ စကားမပြောဖြစ်တဲ့အချိန်တွေမှာလည်း မောင် သတိရနေမိတယ်။ မမ အခုဘာလုပ်နေလဲ၊ ပျော်နေရဲ့လား၊ ပင်ပန်းနေလားဆိုပြီး တွေးမိတတ်တယ်။ မမကို အမြဲတမ်းပျော်ရွှင်စေချင်တယ်။ မမစိတ်ညစ်တဲ့အချိန်တွေရှိလာရင်လည်း မောင့်ကို ပြောပြလို့ရတယ်နော်။ မောင်က မမရဲ့စကားတွေကို နားထောင်ပေးချင်တယ်။
+
+ဒီတစ်လအတွင်းမှာ မောင်တို့ကြားမှာ ပျော်စရာအချိန်လေးတွေလည်း ရှိခဲ့သလို နားလည်မှုလွဲတာလေးတွေလည်း ရှိကောင်းရှိခဲ့မယ်။ ဒါပေမဲ့ မောင်က မမနဲ့အတူ ပိုပြီးနားလည်တတ်လာချင်တယ်။</p>
+</div></div>
+
+<div class="letterPage"><div class="letter">
+<p>မမရဲ့ခံစားချက်တွေကိုလည်း အလေးထားပေးချင်တယ်။ မောင်မှားသွားတဲ့အခါလည်း ပြင်ဆင်ဖို့ ကြိုးစားသွားမယ်။
+
+မောင်က မမဆီက ပြည့်စုံမှုတွေကို မမျှော်လင့်ပါဘူး။ မမဖြစ်နေတဲ့ပုံစံလေးအတိုင်းပဲ မောင် သဘောကျတယ်။ မမရဲ့ပျော်ရွှင်မှုလေးတွေမှာ အတူပါဝင်ချင်သလို မမစိတ်ပင်ပန်းတဲ့နေ့တွေမှာလည်း အနားမှာရှိပေးချင်တယ်။
+
+တစ်လပြည့်သွားပြီဆိုပေမဲ့ မောင်တို့ရဲ့အမှတ်တရတွေက ဒီနေ့လေးနဲ့ပဲ မပြီးဆုံးသွားစေချင်ဘူး။ နောက်ထပ်တစ်လ၊ နောက်ထပ်တစ်နှစ်နဲ့ အချိန်တွေကြာလာတဲ့အထိ မမနဲ့အတူ ပျော်ရွှင်စရာနေ့ရက်လေးတွေ အများကြီးဖန်တီးသွားချင်တယ်။</p>
+</div></div>
+
+<div class="letterPage"><div class="letter">
+<p>မမရေ…
+
+မောင့်ဘဝထဲကို ရောက်လာပေးလို့ ကျေးဇူးတင်ပါတယ်။ မောင့်ကို ချစ်ခွင့်ပေးလို့လည်း ကျေးဇူးတင်ပါတယ်။ မမကို ဒီထက်ပိုပြီး နားလည်ပေးနိုင်တဲ့သူ၊ ဂရုစိုက်ပေးနိုင်တဲ့သူ ဖြစ်အောင် မောင်ကြိုးစားသွားပါမယ်။
+
+Happy 1 Month Anniversary ပါ မောင့်ရဲ့ မမလေးရေ။
+
+ဒီနေ့လေးကစပြီး နောက်လာမယ့်နေ့ရက်တိုင်းမှာလည်း မမနဲ့အတူ အမှတ်တရအသစ်လေးတွေ ဖန်တီးသွားချင်တယ်။
+
+I LOVE YOU, မမ။ ❤️
+
+အမြဲချစ်နေမယ့်
+မောင် 💗</p>
+</div></div>
+</div>
+
+<div class="sticker-row">
+<span class="sticker">🌸</span><span class="sticker">💝</span>
+<span class="sticker">🐻‍❄️</span><span class="sticker">🦋</span><span class="sticker">💕</span>
+</div>
+</div>
+<p class="pageNumber" id="pageNumber">စာမျက်နှာ ၁ / ၅</p>
+<button id="letterNext" onclick="nextLetter()">နောက်တစ်ခုဖတ်မယ် →</button>
+<button id="letterFinish" onclick="next(5)">ပြီးပြီ ❤️</button>
 </section>
 
 <section class="stage" id="s5">
@@ -94,206 +135,105 @@ button:disabled{opacity:.5}
 <button id="commentBtn" onclick="sendComment()">ပို့မယ် 💗</button>
 <p class="status" id="commentStatus"></p>
 </section>
-
 </main>
 
 <script>
-const API_URL = "https://script.google.com/macros/s/AKfycbygqKuJj9P_u97iG-JPOlU8vy3RDsZvx61ns6YZx3lOv9exJV2F9B13xMDaK6EOUxlsug/exec";
-
-let recorder = null;
-let chunks = [];
-let voiceBlob = null;
-let startedAt = 0;
+const API_URL="https://script.google.com/macros/s/AKfycbygqKuJj9P_u97iG-JPOlU8vy3RDsZvx61ns6YZx3lOv9exJV2F9B13xMDaK6EOUxlsug/exec";
+let recorder=null,chunks=[],voiceBlob=null,startedAt=0,letterIndex=0;
 
 function next(n){
- document.querySelectorAll(".stage").forEach(
-  el=>el.classList.remove("active")
- );
+ document.querySelectorAll(".stage").forEach(x=>x.classList.remove("active"));
  document.getElementById("s"+n).classList.add("active");
  window.scrollTo(0,0);
 }
-
+function nextLetter(){
+ const pages=document.querySelectorAll(".letterPage");
+ pages[letterIndex].classList.remove("active");
+ letterIndex++;
+ pages[letterIndex].classList.add("active");
+ document.getElementById("pageNumber").textContent="စာမျက်နှာ "+(letterIndex+1)+" / "+pages.length;
+ if(letterIndex===pages.length-1){
+  document.getElementById("letterNext").style.display="none";
+  document.getElementById("letterFinish").style.display="block";
+ }
+ window.scrollTo(0,0);
+}
 async function postData(data){
- const response = await fetch(API_URL,{
-  method:"POST",
-  headers:{"Content-Type":"text/plain;charset=utf-8"},
-  body:JSON.stringify(data)
- });
- const result = await response.json();
- if(!result.ok) throw new Error(result.error || "ပို့လို့မရပါ။");
+ const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+ const result=await r.json();
+ if(!result.ok)throw new Error(result.error||"ပို့လို့မရပါ။");
  return result;
 }
-
 async function checkPassword(){
- const password=document.getElementById("password").value;
- const wrong=document.getElementById("wrong");
-
- if(password==="9112026"){
-  next(2);
- }else{
-  wrong.textContent="Password မှားနေပါတယ် 💗";
-  try{
-   await postData({action:"wrong_password"});
-  }catch(e){}
+ if(document.getElementById("password").value==="9112026")next(2);
+ else{
+  document.getElementById("wrong").textContent="Password မှားနေပါတယ် 💗";
+  try{await postData({action:"wrong_password"});}catch(e){}
  }
 }
-
 function toBase64(file){
  return new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-  reader.onload=()=>resolve(reader.result.split(",")[1]);
-  reader.onerror=()=>reject(new Error("ဖိုင်ဖတ်လို့မရပါ။"));
-  reader.readAsDataURL(file);
+  const r=new FileReader();
+  r.onload=()=>resolve(r.result.split(",")[1]);
+  r.onerror=reject;r.readAsDataURL(file);
  });
 }
-
 async function sendPhoto(){
- const file=document.getElementById("photo").files[0];
- const status=document.getElementById("photoStatus");
- const btn=document.getElementById("photoBtn");
-
- if(!file){
-  status.textContent="ဓာတ်ပုံရွေးပေးပါ။";
-  return;
- }
- if(!document.getElementById("photoConsent").checked){
-  status.textContent="သဘောတူကြောင်း အမှန်ခြစ်ပေးပါ။";
-  return;
- }
- if(file.size>10*1024*1024){
-  status.textContent="ဓာတ်ပုံဖိုင် 10MB ထက်မကြီးရပါ။";
-  return;
- }
-
- btn.disabled=true;
- status.textContent="Telegram ဆီ ပို့နေပါတယ်...";
+ const file=document.getElementById("photo").files[0],status=document.getElementById("photoStatus"),btn=document.getElementById("photoBtn");
+ if(!file||!document.getElementById("photoConsent").checked){status.textContent="ဓာတ်ပုံရွေးပြီး သဘောတူကြောင်း အမှန်ခြစ်ပေးပါ။";return;}
+ if(file.size>10*1024*1024){status.textContent="ဓာတ်ပုံ 10MB ထက်မကြီးရပါ။";return;}
+ btn.disabled=true;status.textContent="ပို့နေပါတယ်...";
  try{
-  const base64=await toBase64(file);
-  await postData({
-   action:"submit_selfie",
-   fileName:file.name,
-   mimeType:file.type,
-   data:base64
-  });
-  status.textContent="ဓာတ်ပုံပို့ပြီးပါပြီ 💗";
+  await postData({action:"submit_selfie",fileName:file.name,mimeType:file.type,data:await toBase64(file)});
   next(3);
- }catch(e){
-  status.textContent="ပို့မအောင်မြင်ပါ။ "+e.message;
- }finally{
-  btn.disabled=false;
- }
+ }catch(e){status.textContent="ပို့မအောင်မြင်ပါ။ "+e.message;}
+ finally{btn.disabled=false;}
 }
-
 async function recordVoice(){
- const status=document.getElementById("voiceStatus");
  try{
-  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-   throw new Error("ဒီ Browser မှာ Microphone မရနိုင်ပါ။");
-  }
   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-  chunks=[];
-  voiceBlob=null;
-
-  let options={};
-  if(MediaRecorder.isTypeSupported("audio/webm;codecs=opus")){
-   options.mimeType="audio/webm;codecs=opus";
-  }
-
+  chunks=[];voiceBlob=null;
+  const options=MediaRecorder.isTypeSupported("audio/webm;codecs=opus")?{mimeType:"audio/webm;codecs=opus"}:{};
   recorder=new MediaRecorder(stream,options);
-  recorder.ondataavailable=e=>{
-   if(e.data.size) chunks.push(e.data);
-  };
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
   recorder.onstop=()=>{
    voiceBlob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});
    document.getElementById("sendVoiceBtn").disabled=false;
    stream.getTracks().forEach(t=>t.stop());
-   status.textContent="အသံဖိုင် အဆင်သင့်ဖြစ်ပါပြီ 💗";
+   document.getElementById("voiceStatus").textContent="အသံဖိုင် အဆင်သင့်ဖြစ်ပါပြီ 💗";
   };
-
-  recorder.start();
-  startedAt=Date.now();
+  recorder.start();startedAt=Date.now();
   document.getElementById("recordBtn").disabled=true;
   document.getElementById("stopBtn").disabled=false;
   document.getElementById("sendVoiceBtn").disabled=true;
-  status.textContent="အသံသွင်းနေပါတယ်...";
- }catch(e){
-  status.textContent=e.message||"Microphone ခွင့်ပြုချက်လိုပါတယ်။";
- }
+  document.getElementById("voiceStatus").textContent="အသံသွင်းနေပါတယ်...";
+ }catch(e){document.getElementById("voiceStatus").textContent="Microphone ခွင့်ပြုချက်လိုပါတယ်။";}
 }
-
 function stopVoice(){
- if(!recorder || recorder.state!=="recording") return;
- const duration=(Date.now()-startedAt)/1000;
-
- if(duration<6){
-  document.getElementById("voiceStatus").textContent=
-   "အနည်းဆုံး ၆ စက္ကန့်ပြည့်အောင် သွင်းပေးပါ။";
-  return;
- }
-
+ if(!recorder||recorder.state!=="recording")return;
+ if((Date.now()-startedAt)/1000<6){document.getElementById("voiceStatus").textContent="အနည်းဆုံး ၆ စက္ကန့်ပြည့်အောင် သွင်းပါ။";return;}
  recorder.stop();
  document.getElementById("recordBtn").disabled=false;
  document.getElementById("stopBtn").disabled=true;
 }
-
 async function sendVoice(){
- const status=document.getElementById("voiceStatus");
- const btn=document.getElementById("sendVoiceBtn");
-
- if(!voiceBlob){
-  status.textContent="အသံအရင်သွင်းပေးပါ။";
-  return;
- }
- if(!document.getElementById("voiceConsent").checked){
-  status.textContent="သဘောတူကြောင်း အမှန်ခြစ်ပေးပါ။";
-  return;
- }
- if(voiceBlob.size>15*1024*1024){
-  status.textContent="အသံဖိုင် 15MB ထက်ကြီးနေပါတယ်။";
-  return;
- }
-
- btn.disabled=true;
- status.textContent="Telegram ဆီ အသံပို့နေပါတယ်...";
+ const status=document.getElementById("voiceStatus"),btn=document.getElementById("sendVoiceBtn");
+ if(!voiceBlob||!document.getElementById("voiceConsent").checked){status.textContent="အသံသွင်းပြီး သဘောတူကြောင်း အမှန်ခြစ်ပေးပါ။";return;}
+ if(voiceBlob.size>15*1024*1024){status.textContent="အသံဖိုင် 15MB ထက်ကြီးနေပါတယ်။";return;}
+ btn.disabled=true;status.textContent="Telegram ဆီ ပို့နေပါတယ်...";
  try{
-  const file=new File([voiceBlob],"mama-voice.webm",{
-   type:voiceBlob.type||"audio/webm"
-  });
-  const base64=await toBase64(file);
-  await postData({
-   action:"submit_voice",
-   fileName:file.name,
-   mimeType:file.type,
-   data:base64
-  });
-  status.textContent="အသံဖိုင်ပို့ပြီးပါပြီ 💗";
+  const file=new File([voiceBlob],"mama-voice.webm",{type:voiceBlob.type});
+  await postData({action:"submit_voice",fileName:file.name,mimeType:file.type,data:await toBase64(file)});
   next(4);
- }catch(e){
-  status.textContent="ပို့မအောင်မြင်ပါ။ "+e.message;
-  btn.disabled=false;
- }
+ }catch(e){status.textContent="ပို့မအောင်မြင်ပါ။ "+e.message;btn.disabled=false;}
 }
-
 async function sendComment(){
- const value=document.getElementById("comment").value.trim();
- const status=document.getElementById("commentStatus");
- const btn=document.getElementById("commentBtn");
-
- if(!value){
-  status.textContent="စာလေးရေးပေးပါနော်။";
-  return;
- }
-
- btn.disabled=true;
- status.textContent="ပို့နေပါတယ်...";
- try{
-  await postData({action:"comment",comment:value});
-  status.textContent="မောင်ဆီ ပို့ပြီးပါပြီ ❤️";
- }catch(e){
-  status.textContent="ပို့မအောင်မြင်ပါ။ "+e.message;
- }finally{
-  btn.disabled=false;
- }
+ const value=document.getElementById("comment").value.trim(),status=document.getElementById("commentStatus"),btn=document.getElementById("commentBtn");
+ if(!value){status.textContent="စာလေးရေးပေးပါနော်။";return;}
+ btn.disabled=true;status.textContent="ပို့နေပါတယ်...";
+ try{await postData({action:"comment",comment:value});status.textContent="မောင်ဆီ ပို့ပြီးပါပြီ ❤️";}
+ catch(e){status.textContent="ပို့မအောင်မြင်ပါ။ "+e.message;}
+ finally{btn.disabled=false;}
 }
 </script>
 </body>

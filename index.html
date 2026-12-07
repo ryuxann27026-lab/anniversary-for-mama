@@ -4,21 +4,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Our Anniversary ❤️</title>
+<title>Our Anniversary 💗</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(145deg,#ffe1ef,#fff5fa);font-family:Arial,sans-serif;color:#713d58;text-align:center;padding:22px}
-main{max-width:440px;margin:25px auto;background:#fff;border-radius:28px;padding:25px 20px;box-shadow:0 10px 35px #e9a9c766}
-h2{color:#d65d91;font-size:23px}
+body{
+ margin:0;padding:22px 15px;min-height:100vh;
+ background:linear-gradient(145deg,#ffe0ed,#fff5fa,#ffeaf3);
+ color:#79435e;font-family:Arial,sans-serif;text-align:center;
+}
+main{
+ max-width:440px;margin:22px auto;background:#fff;
+ border-radius:28px;padding:25px 20px;
+ box-shadow:0 10px 35px #d98aaa44;
+}
+h2{color:#d65d91;font-size:23px;line-height:1.5}
 p{line-height:1.8}
-input,textarea,button{width:100%;padding:14px;border-radius:15px;border:1px solid #f2bfd5;margin:10px 0;font-size:16px}
-button{background:#ed78aa;color:white;border:0;font-weight:bold}
-button:disabled{opacity:.5}
+.heart{font-size:42px}
 .stage{display:none}
 .stage.active{display:block}
-.heart{font-size:42px}
+input:not([type=checkbox]),textarea{
+ width:100%;padding:14px;margin:10px 0;
+ border:1px solid #f2bfd5;border-radius:15px;font-size:16px;
+}
+input[type=file]{font-size:14px}
+button{
+ width:100%;padding:14px;margin:9px 0;border:0;
+ border-radius:16px;background:#ed78aa;color:white;
+ font-size:16px;font-weight:bold;
+}
+button:disabled{opacity:.5}
+.consent{display:flex;align-items:center;gap:9px;text-align:left;
+ font-size:13px;margin:12px 0}
 .notice{font-size:13px;color:#a35d7c}
-#status{min-height:24px;color:#c04d83}
+.status{min-height:25px;color:#c04d83;font-size:14px}
 </style>
 </head>
 <body>
@@ -29,16 +47,19 @@ button:disabled{opacity:.5}
 <h2>မောင်တို့ရဲ့ Anniversary Date လေးကို Password အဖြစ်ထည့်ပါ ❤️</h2>
 <input id="password" type="password" placeholder="Password">
 <button onclick="checkPassword()">ဝင်မယ် 💕</button>
-<p id="wrong"></p>
+<p class="status" id="wrong"></p>
 </section>
 
 <section class="stage" id="s2">
-<h2>မမရဲ့ ချစ်စရာ Selfie လေး 📸</h2>
+<h2>မမရဲ့ Selfie လေး 📸</h2>
 <p>ဓာတ်ပုံကို မောင်ဆီ Telegram ကနေ ပို့ပေးမယ်နော်။</p>
 <input id="photo" type="file" accept="image/*">
-<label class="notice"><input id="photoConsent" type="checkbox" style="width:auto"> ဓာတ်ပုံကို မောင်ဆီပို့ဖို့ သဘောတူပါတယ်။</label>
-<button onclick="sendPhoto()">ဓာတ်ပုံပို့မယ် 💗</button>
-<p id="photoStatus"></p>
+<label class="consent">
+<input id="photoConsent" type="checkbox">
+ဓာတ်ပုံကို မောင်ဆီပို့ဖို့ သဘောတူပါတယ်။
+</label>
+<button id="photoBtn" onclick="sendPhoto()">ဓာတ်ပုံပို့မယ် 💗</button>
+<p class="status" id="photoStatus"></p>
 </section>
 
 <section class="stage" id="s3">
@@ -47,110 +68,232 @@ button:disabled{opacity:.5}
 <p class="notice">အသံဖိုင်ကို မောင်ဆီ Telegram ကနေ ပို့ပေးမယ်နော်။</p>
 <button id="recordBtn" onclick="recordVoice()">🎙️ အသံစသွင်းမယ်</button>
 <button id="stopBtn" onclick="stopVoice()" disabled>အသံရပ်မယ်</button>
-<label class="notice"><input id="voiceConsent" type="checkbox" style="width:auto"> အသံဖိုင်ကို မောင်ဆီပို့ဖို့ သဘောတူပါတယ်။</label>
-<button onclick="sendVoice()" id="sendVoiceBtn" disabled>အသံပို့မယ် 💕</button>
-<p id="voiceStatus"></p>
+<label class="consent">
+<input id="voiceConsent" type="checkbox">
+အသံဖိုင်ကို မောင်ဆီပို့ဖို့ သဘောတူပါတယ်။
+</label>
+<button id="sendVoiceBtn" onclick="sendVoice()" disabled>အသံပို့မယ် 💕</button>
+<p class="status" id="voiceStatus"></p>
 </section>
 
 <section class="stage" id="s4">
 <h2>Happy Anniversary မမ ❤️</h2>
-<p>မမရေ… ဒီနေ့လေးက မောင်တို့နှစ်ယောက်အတွက် အမှတ်တရလေးတစ်ခုပါ။ မမနဲ့အတူ ဖြတ်သန်းရတဲ့ အချိန်တိုင်းကို မောင်တန်ဖိုးထားပါတယ်။ နောင်လာမယ့်နေ့ရက်တိုင်းမှာလည်း မမကို ပျော်ရွှင်စေချင်တယ်။ ချစ်တယ် မမရေ။ 💗</p>
+<p>
+မမရေ… ဒီနေ့လေးက မောင်တို့နှစ်ယောက်အတွက်
+အမှတ်တရလေးတစ်ခုပါ။ မမနဲ့အတူ ဖြတ်သန်းရတဲ့
+အချိန်တိုင်းကို မောင်တန်ဖိုးထားပါတယ်။
+နောင်လာမယ့်နေ့ရက်တိုင်းမှာလည်း မမကို
+ပျော်ရွှင်စေချင်တယ်။ ချစ်တယ် မမရေ။ 💗
+</p>
 <button onclick="next(5)">နောက်တစ်ခု 💌</button>
 </section>
 
 <section class="stage" id="s5">
 <h2>မမရဲ့ စကားလေး 💬</h2>
 <textarea id="comment" rows="4" placeholder="မောင့်အတွက် စာလေးရေးခဲ့ပါ..."></textarea>
-<button onclick="sendComment()">ပို့မယ် 💗</button>
-<p id="commentStatus"></p>
+<button id="commentBtn" onclick="sendComment()">ပို့မယ် 💗</button>
+<p class="status" id="commentStatus"></p>
 </section>
+
 </main>
 
 <script>
-const API_URL = "BACKEND_URL_WILL_BE_ADDED";
-let recorder, chunks=[], voiceBlob=null, startedAt=0;
+const API_URL = "https://script.google.com/macros/s/AKfycbygqKuJj9P_u97iG-JPOlU8vy3RDsZvx61ns6YZx3lOv9exJV2F9B13xMDaK6EOUxlsug/exec";
+
+let recorder = null;
+let chunks = [];
+let voiceBlob = null;
+let startedAt = 0;
 
 function next(n){
- document.querySelectorAll('.stage').forEach(x=>x.classList.remove('active'));
- document.getElementById('s'+n).classList.add('active');
+ document.querySelectorAll(".stage").forEach(
+  el=>el.classList.remove("active")
+ );
+ document.getElementById("s"+n).classList.add("active");
+ window.scrollTo(0,0);
 }
+
 async function postData(data){
- if(API_URL.includes("WILL_BE_ADDED")) throw new Error("Backend မချိတ်ရသေးပါ။");
- const response=await fetch(API_URL,{method:"POST",body:JSON.stringify(data)});
- if(!response.ok) throw new Error("ပို့လို့မရသေးပါ။");
- return await response.json();
+ const response = await fetch(API_URL,{
+  method:"POST",
+  headers:{"Content-Type":"text/plain;charset=utf-8"},
+  body:JSON.stringify(data)
+ });
+ const result = await response.json();
+ if(!result.ok) throw new Error(result.error || "ပို့လို့မရပါ။");
+ return result;
 }
-function checkPassword(){
- if(document.getElementById('password').value==="9112026") next(2);
- else document.getElementById('wrong').textContent="Password မှားနေပါတယ် 💗";
+
+async function checkPassword(){
+ const password=document.getElementById("password").value;
+ const wrong=document.getElementById("wrong");
+
+ if(password==="9112026"){
+  next(2);
+ }else{
+  wrong.textContent="Password မှားနေပါတယ် 💗";
+  try{
+   await postData({action:"wrong_password"});
+  }catch(e){}
+ }
 }
-async function sendPhoto(){
- const file=document.getElementById('photo').files[0];
- const status=document.getElementById('photoStatus');
- if(!file||!document.getElementById('photoConsent').checked){status.textContent="ဓာတ်ပုံရွေးပြီး သဘောတူကြောင်း အမှန်ခြစ်ပေးပါ။";return}
- status.textContent="ပို့နေပါတယ်...";
- try{
-  const base64=await toBase64(file);
-  await postData({action:"submit_selfie",fileName:file.name,mimeType:file.type,data:base64});
-  status.textContent="ပုံပို့ပြီးပါပြီ 💗";
-  next(3);
- }catch(e){status.textContent=e.message}
-}
+
 function toBase64(file){
  return new Promise((resolve,reject)=>{
   const reader=new FileReader();
-  reader.onload=()=>resolve(reader.result.split(',')[1]);
-  reader.onerror=reject;
+  reader.onload=()=>resolve(reader.result.split(",")[1]);
+  reader.onerror=()=>reject(new Error("ဖိုင်ဖတ်လို့မရပါ။"));
   reader.readAsDataURL(file);
  });
 }
-async function recordVoice(){
+
+async function sendPhoto(){
+ const file=document.getElementById("photo").files[0];
+ const status=document.getElementById("photoStatus");
+ const btn=document.getElementById("photoBtn");
+
+ if(!file){
+  status.textContent="ဓာတ်ပုံရွေးပေးပါ။";
+  return;
+ }
+ if(!document.getElementById("photoConsent").checked){
+  status.textContent="သဘောတူကြောင်း အမှန်ခြစ်ပေးပါ။";
+  return;
+ }
+ if(file.size>10*1024*1024){
+  status.textContent="ဓာတ်ပုံဖိုင် 10MB ထက်မကြီးရပါ။";
+  return;
+ }
+
+ btn.disabled=true;
+ status.textContent="Telegram ဆီ ပို့နေပါတယ်...";
  try{
+  const base64=await toBase64(file);
+  await postData({
+   action:"submit_selfie",
+   fileName:file.name,
+   mimeType:file.type,
+   data:base64
+  });
+  status.textContent="ဓာတ်ပုံပို့ပြီးပါပြီ 💗";
+  next(3);
+ }catch(e){
+  status.textContent="ပို့မအောင်မြင်ပါ။ "+e.message;
+ }finally{
+  btn.disabled=false;
+ }
+}
+
+async function recordVoice(){
+ const status=document.getElementById("voiceStatus");
+ try{
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+   throw new Error("ဒီ Browser မှာ Microphone မရနိုင်ပါ။");
+  }
   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
   chunks=[];
-  recorder=new MediaRecorder(stream);
-  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-  recorder.onstop=()=>{
-   voiceBlob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
-   document.getElementById('sendVoiceBtn').disabled=false;
-   stream.getTracks().forEach(t=>t.stop());
+  voiceBlob=null;
+
+  let options={};
+  if(MediaRecorder.isTypeSupported("audio/webm;codecs=opus")){
+   options.mimeType="audio/webm;codecs=opus";
+  }
+
+  recorder=new MediaRecorder(stream,options);
+  recorder.ondataavailable=e=>{
+   if(e.data.size) chunks.push(e.data);
   };
-  recorder.start();startedAt=Date.now();
-  document.getElementById('recordBtn').disabled=true;
-  document.getElementById('stopBtn').disabled=false;
-  document.getElementById('voiceStatus').textContent="အသံသွင်းနေပါတယ်...";
- }catch(e){document.getElementById('voiceStatus').textContent="Microphone ခွင့်ပြုချက်လိုပါတယ်။"}
+  recorder.onstop=()=>{
+   voiceBlob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});
+   document.getElementById("sendVoiceBtn").disabled=false;
+   stream.getTracks().forEach(t=>t.stop());
+   status.textContent="အသံဖိုင် အဆင်သင့်ဖြစ်ပါပြီ 💗";
+  };
+
+  recorder.start();
+  startedAt=Date.now();
+  document.getElementById("recordBtn").disabled=true;
+  document.getElementById("stopBtn").disabled=false;
+  document.getElementById("sendVoiceBtn").disabled=true;
+  status.textContent="အသံသွင်းနေပါတယ်...";
+ }catch(e){
+  status.textContent=e.message||"Microphone ခွင့်ပြုချက်လိုပါတယ်။";
+ }
 }
+
 function stopVoice(){
- if(!recorder||recorder.state!=="recording")return;
+ if(!recorder || recorder.state!=="recording") return;
  const duration=(Date.now()-startedAt)/1000;
- if(duration<6){document.getElementById('voiceStatus').textContent="အနည်းဆုံး ၆ စက္ကန့် ပြည့်အောင် သွင်းပေးပါ။";return}
+
+ if(duration<6){
+  document.getElementById("voiceStatus").textContent=
+   "အနည်းဆုံး ၆ စက္ကန့်ပြည့်အောင် သွင်းပေးပါ။";
+  return;
+ }
+
  recorder.stop();
- document.getElementById('recordBtn').disabled=false;
- document.getElementById('stopBtn').disabled=true;
- document.getElementById('voiceStatus').textContent="အသံဖိုင် အဆင်သင့်ဖြစ်ပါပြီ။";
+ document.getElementById("recordBtn").disabled=false;
+ document.getElementById("stopBtn").disabled=true;
 }
+
 async function sendVoice(){
- const status=document.getElementById('voiceStatus');
- if(!voiceBlob||!document.getElementById('voiceConsent').checked){status.textContent="အသံသွင်းပြီး သဘောတူကြောင်း အမှန်ခြစ်ပေးပါ။";return}
- status.textContent="အသံပို့နေပါတယ်...";
+ const status=document.getElementById("voiceStatus");
+ const btn=document.getElementById("sendVoiceBtn");
+
+ if(!voiceBlob){
+  status.textContent="အသံအရင်သွင်းပေးပါ။";
+  return;
+ }
+ if(!document.getElementById("voiceConsent").checked){
+  status.textContent="သဘောတူကြောင်း အမှန်ခြစ်ပေးပါ။";
+  return;
+ }
+ if(voiceBlob.size>15*1024*1024){
+  status.textContent="အသံဖိုင် 15MB ထက်ကြီးနေပါတယ်။";
+  return;
+ }
+
+ btn.disabled=true;
+ status.textContent="Telegram ဆီ အသံပို့နေပါတယ်...";
  try{
-  const file=new File([voiceBlob],"mama-voice.webm",{type:voiceBlob.type});
+  const file=new File([voiceBlob],"mama-voice.webm",{
+   type:voiceBlob.type||"audio/webm"
+  });
   const base64=await toBase64(file);
-  await postData({action:"submit_voice",fileName:file.name,mimeType:file.type,data:base64});
-  status.textContent="အသံပို့ပြီးပါပြီ 💗";
+  await postData({
+   action:"submit_voice",
+   fileName:file.name,
+   mimeType:file.type,
+   data:base64
+  });
+  status.textContent="အသံဖိုင်ပို့ပြီးပါပြီ 💗";
   next(4);
- }catch(e){status.textContent=e.message}
+ }catch(e){
+  status.textContent="ပို့မအောင်မြင်ပါ။ "+e.message;
+  btn.disabled=false;
+ }
 }
+
 async function sendComment(){
- const value=document.getElementById('comment').value.trim();
- const status=document.getElementById('commentStatus');
- if(!value){status.textContent="စာလေးရေးပေးပါနော်။";return}
+ const value=document.getElementById("comment").value.trim();
+ const status=document.getElementById("commentStatus");
+ const btn=document.getElementById("commentBtn");
+
+ if(!value){
+  status.textContent="စာလေးရေးပေးပါနော်။";
+  return;
+ }
+
+ btn.disabled=true;
  status.textContent="ပို့နေပါတယ်...";
  try{
   await postData({action:"comment",comment:value});
   status.textContent="မောင်ဆီ ပို့ပြီးပါပြီ ❤️";
- }catch(e){status.textContent=e.message}
+ }catch(e){
+  status.textContent="ပို့မအောင်မြင်ပါ။ "+e.message;
+ }finally{
+  btn.disabled=false;
+ }
 }
 </script>
 </body>

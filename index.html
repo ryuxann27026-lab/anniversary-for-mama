@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe1ec">
+<title>Our Anniversary ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#fff0f5,#ffd6e5,#ffeaf2);
+ color:#8d4260;text-align:center;
+ padding:22px 15px;
+}
+.card{
+ max-width:460px;margin:35px auto;
+ background:#fffafc;padding:28px 20px;
+ border-radius:28px;
+ box-shadow:0 12px 35px #d77c9b35;
+ border:2px solid white;
+}
+h1{font-size:25px;color:#d65b89}
+p{line-height:1.8}
+input,textarea{
+ width:100%;padding:14px;margin:10px 0;
+ border:1px solid #f1b5ca;border-radius:14px;
+ font-size:16px;background:white;
+}
+button{
+ border:0;border-radius:30px;padding:14px 24px;
+ background:#ed79a5;color:white;font-size:16px;
+ font-weight:bold;margin:8px;cursor:pointer;
+}
+button:disabled{opacity:.5}
+.secondary{background:#f5c2d5;color:#91445f}
+.stage{display:none}
+.stage.active{display:block}
+.bear{font-size:65px;margin:8px}
+.heart{position:fixed;pointer-events:none;animation:float 5s linear forwards}
+@keyframes float{
+ from{transform:translateY(100vh) rotate(0);opacity:1}
+ to{transform:translateY(-20vh) rotate(360deg);opacity:0}
+}
+.small{font-size:13px;color:#ad7188}
+#status{min-height:25px;color:#c34c7b}
+</style>
+</head>
+<body>
+
+<div class="card">
+<div class="bear">🧸💗</div>
+
+<!-- STEP 1 -->
+<section class="stage active" id="s1">
+<h1>မမအတွက် အမှတ်တရလေး ❤️</h1>
+<p>မောင်တို့ရဲ့ Anniversary Date လေးကို Password အဖြစ်ထည့်ပါ ❤️</p>
+<input id="password" type="password" placeholder="Password">
+<button onclick="checkPassword()">ဝင်မယ် 💗</button>
+<p id="status"></p>
+</section>
+
+<!-- STEP 2 -->
+<section class="stage" id="s2">
+<h1>မမရဲ့ အပြုံးလေး 📸</h1>
+<p>ရှေ့ဆက်ဖို့အတွက် မမရဲ့ Selfie လေးတစ်ပုံ ပေးပါနော်။</p>
+<p class="small">ဓာတ်ပုံကို မောင်ဆီပို့မယ်။ မမသဘောတူမှသာ တင်ပေးပါ။</p>
+<input id="selfie" type="file" accept="image/*" capture="user">
+<button onclick="submitSelfie()">ဓာတ်ပုံပို့မယ် 💕</button>
+<p id="selfieStatus"></p>
+</section>
+
+<!-- STEP 3 -->
+<section class="stage" id="s3">
+<h1>မမရေ 😘</h1>
+<p>မောင်ကို အာဘွားလေးပေးပြီး ရှေ့ဆက်လို့ရပါမယ်နော် 😘💗</p>
+<p class="small">အသံဖိုင်ကို မောင်ဆီပို့မယ်။ မမသဘောတူမှသာ အသံဖိုင်ပို့ပါ။ အနည်းဆုံး ၆ စက္ကန့် မှတ်တမ်းတင်ပါ။</p>
+<button onclick="startRecording()" id="recordBtn">🔴 အသံစမှတ်တမ်းတင်မယ်</button>
+<button onclick="stopRecording()" id="stopBtn" disabled>ရပ်မယ်</button>
+<p id="voiceStatus"></p>
+<button onclick="submitVoice()" id="voiceSend" disabled>အသံဖိုင်ပို့မယ် 💗</button>
+</section>
+
+<!-- STEP 4 -->
+<section class="stage" id="s4">
+<h1>မမအတွက် မောင်ရေးထားတဲ့စာ 💌</h1>
+<p>
+မမရေ…<br>
+မောင်တို့နှစ်ယောက်ရဲ့ အမှတ်တရနေ့လေးမှာ
+မမကို ဒီစာလေးပေးချင်တယ်။<br><br>
+မမနဲ့အတူရှိခဲ့တဲ့ အချိန်လေးတွေက
+မောင့်အတွက် တန်ဖိုးရှိတဲ့ အမှတ်တရတွေပါ။<br><br>
+မမ အမြဲပျော်ရွှင်ပါစေ။ မောင်တို့နှစ်ယောက်
+ဒီထက်ပိုပြီး နားလည်ချစ်ခင်နိုင်ကြပါစေ။<br><br>
+အမြဲချစ်နေမယ့် မောင် ❤️
+</p>
+<button onclick="next(5)">နောက်တစ်ခု 💗</button>
+</section>
+
+<!-- STEP 5 -->
+<section class="stage" id="s5">
+<h1>မမရဲ့စကားလေး 💬</h1>
+<p>မောင့်ကို ပြောချင်တာလေး ရေးခဲ့ပါဦး။</p>
+<textarea id="comment" rows="5" placeholder="မောင့်အတွက် စာလေးရေးပါ..."></textarea>
+<button onclick="sendComment()">ပို့မယ် 💌</button>
+<p id="commentStatus"></p>
+<button class="secondary" onclick="next(6)">နောက်ဆုံးအဆင့် →</button>
+</section>
+
+<!-- STEP 6 -->
+<section class="stage" id="s6">
+<div class="bear">🧸💕🌷</div>
+<h1>Happy Anniversary ပါ မမ ❤️</h1>
+<p>မောင်တို့ရဲ့ အချစ်လေး အမြဲတမ်း လှပနေပါစေ။</p>
+<div style="font-size:40px">💗💖💝</div>
+<p>မောင်က မမကို အမြဲချစ်နေမယ်။</p>
+</section>
+</div>
+
+<script>
+const API_URL = "BACKEND_URL_WILL_BE_ADDED_LATER";
+
+function next(n){
+ document.querySelectorAll(".stage").forEach(x=>x.classList.remove("active"));
+ document.getElementById("s"+n).classList.add("active");
+ window.scrollTo(0,0);
+}
+
+async function sendData(data){
+ if(API_URL==="BACKEND_URL_WILL_BE_ADDED_LATER"){
+  alert("Backend ချိတ်ဆက်မှုကို နောက်အဆင့်မှာ တည်ဆောက်ပါမယ်။");
+  return false;
+ }
+ try{
+  await fetch(API_URL,{
+   method:"POST",mode:"no-cors",
+   headers:{"Content-Type":"text/plain;charset=utf-8"},
+   body:JSON.stringify(data)
+  });
+  return true;
+ }catch(e){
+  alert("ပို့မရသေးပါ။ Internet ပြန်စစ်ပါ။");
+  return false;
+ }
+}
+
+async function checkPassword(){
+ const p=document.getElementById("password").value;
+ if(p==="9112026"){
+  next(2);
+ }else{
+  document.getElementById("status").textContent="Password မှားနေပါတယ်နော် 💗";
+  await sendData({action:"wrong_password"});
+ }
+}
+
+async function submitSelfie(){
+ const file=document.getElementById("selfie").files[0];
+ if(!file){alert("ဓာတ်ပုံရွေးပေးပါနော်");return}
+ if(!confirm("ဒီဓာတ်ပုံကို မောင်ဆီပို့ဖို့ သဘောတူပါသလား။"))return;
+ document.getElementById("selfieStatus").textContent="ပို့နေပါတယ်...";
+ const reader=new FileReader();
+ reader.onload=async()=>{
+  await sendData({
+   action:"submit_selfie",
+   filename:file.name,
+   mimeType:file.type,
+   data:reader.result.split(",")[1]
+  });
+  document.getElementById("selfieStatus").textContent="ပို့ရန်တင်သွင်းပြီးပါပြီ။";
+ };
+ reader.readAsDataURL(file);
+}
+
+let recorder, chunks=[],voiceBlob=null,startedAt=0;
+
+async function startRecording(){
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  const types=["audio/mp4","audio/webm;codecs=opus","audio/webm"];
+  const mime=types.find(t=>MediaRecorder.isTypeSupported(t));
+  recorder=new MediaRecorder(stream,mime?{mimeType:mime}:{});
+  chunks=[];
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  recorder.onstop=()=>{
+   voiceBlob=new Blob(chunks,{type:recorder.mimeType});
+   stream.getTracks().forEach(t=>t.stop());
+   const seconds=Math.floor((Date.now()-startedAt)/1000);
+   if(seconds<6){
+    document.getElementById("voiceStatus").textContent="အနည်းဆုံး ၆ စက္ကန့် ပြည့်အောင် ပြန်ရိုက်ပါ။";
+    voiceBlob=null;
+   }else{
+    document.getElementById("voiceStatus").textContent="အသံဖိုင် အသင့်ဖြစ်ပါပြီ 💗";
+    document.getElementById("voiceSend").disabled=false;
+   }
+  };
+  startedAt=Date.now();
+  recorder.start();
+  document.getElementById("recordBtn").disabled=true;
+  document.getElementById("stopBtn").disabled=false;
+ }catch(e){
+  alert("Microphone ခွင့်ပြုချက်ပေးပြီး ပြန်စမ်းပါ။");
+ }
+}
+
+function stopRecording(){
+ if(recorder&&recorder.state==="recording"){
+  recorder.stop();
+  document.getElementById("recordBtn").disabled=false;
+  document.getElementById("stopBtn").disabled=true;
+ }
+}
+
+async function submitVoice(){
+ if(!voiceBlob)return;
+ if(!confirm("ဒီအသံဖိုင်ကို မောင်ဆီပို့ဖို့ သဘောတူပါသလား။"))return;
+ document.getElementById("voiceStatus").textContent="ပို့နေပါတယ်...";
+ const reader=new FileReader();
+ reader.onload=async()=>{
+  await sendData({
+   action:"submit_voice",
+   filename:"mama-voice",
+   mimeType:voiceBlob.type,
+   data:reader.result.split(",")[1]
+  });
+  document.getElementById("voiceStatus").textContent="ပို့ရန်တင်သွင်းပြီးပါပြီ။";
+ };
+ reader.readAsDataURL(voiceBlob);
+}
+
+async function sendComment(){
+ const value=document.getElementById("comment").value.trim();
+ if(!value){alert("စာလေးရေးပေးပါနော်");return}
+ await sendData({action:"comment",message:value});
+ document.getElementById("commentStatus").textContent="တင်သွင်းပြီးပါပြီ 💗";
+}
+
+function hearts(){
+ const h=document.createElement("div");
+ h.className="heart";
+ h.textContent=["💗","💕","💖","🌸"][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(18+Math.random()*20)+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),5000);
+}
+setInterval(hearts,900);
+</script>
+</body>
+</html>
